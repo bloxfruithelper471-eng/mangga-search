@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mangga Search</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#fff8dc,#eaffd0);
+    color:#263214;
+  }
+  header{text-align:center;padding:55px 20px 30px}
+  h1{font-size:clamp(42px,8vw,72px);margin:0;color:#4d7c0f}
+  header p{font-size:18px;margin:10px 0 25px;color:#64748b}
+  .search{
+    max-width:700px;margin:auto;display:flex;gap:10px;
+    background:white;padding:10px;border-radius:18px;
+    box-shadow:0 10px 30px #00000012;
+  }
+  input{
+    flex:1;border:0;outline:0;font-size:17px;padding:14px 16px;
+    border-radius:12px;background:#f8fafc;
+  }
+  button{
+    border:0;background:#84cc16;color:white;font-weight:bold;
+    padding:0 24px;border-radius:12px;cursor:pointer;font-size:16px;
+  }
+  button:hover{background:#65a30d}
+  main{max-width:1050px;margin:10px auto 60px;padding:0 20px}
+  .count{text-align:center;color:#64748b;margin:25px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{
+    background:white;border-radius:22px;padding:22px;
+    box-shadow:0 8px 25px #00000010;transition:.2s;
+  }
+  .card:hover{transform:translateY(-5px)}
+  .emoji{font-size:58px}
+  .card h2{margin:10px 0 5px;color:#3f6212}
+  .tag{display:inline-block;background:#ecfccb;color:#4d7c0f;
+    padding:5px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+  .card p{line-height:1.5;color:#475569}
+  footer{text-align:center;padding:25px;color:#64748b}
+  .empty{text-align:center;padding:50px;background:white;border-radius:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🥭 Mangga Search</h1>
+  <p>Search and discover different kinds of mangoes.</p>
+  <div class="search">
+    <input id="searchBox" type="search" placeholder="Search mangoes... e.g. Carabao">
+    <button onclick="searchMangoes()">Search</button>
+  </div>
+</header>
+
+<main>
+  <div class="count" id="count"></div>
+  <section class="grid" id="results"></section>
+</main>
+
+<footer>Made for mango lovers 🥭</footer>
+
+<script>
+const mangoes = [
+  {name:"Carabao Mango",origin:"Philippines",type:"Sweet",desc:"A famous Philippine mango known for its sweet, juicy and fragrant flesh."},
+  {name:"Kensington Pride",origin:"Australia",type:"Sweet",desc:"A colorful mango with juicy flesh and a pleasant tropical flavor."},
+  {name:"Alphonso",origin:"India",type:"Premium",desc:"A highly prized mango celebrated for its rich aroma, smooth texture and sweetness."},
+  {name:"Nam Dok Mai",origin:"Thailand",type:"Sweet",desc:"A long-shaped Thai mango with very sweet, soft flesh and little fiber."},
+  {name:"Kent",origin:"United States / Florida",type:"Sweet",desc:"A large mango with juicy, sweet flesh and relatively little fiber."},
+  {name:"Keitt",origin:"United States / Florida",type:"Late-season",desc:"A large green-skinned mango that can remain green even when ripe."},
+  {name:"Haden",origin:"United States / Florida",type:"Classic",desc:"A colorful mango variety that helped inspire many modern Florida mango varieties."},
+  {name:"Ataulfo",origin:"Mexico",type:"Creamy",desc:"A small golden mango with creamy, buttery flesh and a sweet flavor."},
+  {name:"Tommy Atkins",origin:"United States / Florida",type:"Common",desc:"A firm mango with colorful skin that is widely sold in markets."},
+  {name:"Irwin",origin:"Japan / Florida",type:"Sweet",desc:"A red-skinned mango with sweet, aromatic flesh and low fiber."}
+];
+
+function render(list){
+  const results=document.getElementById("results");
+  const count=document.getElementById("count");
+  count.textContent=`${list.length} mango${list.length!==1?"es":""} found`;
+  if(!list.length){
+    results.innerHTML='<div class="empty"><h2>🥭 No mango found</h2><p>Try another search.</p></div>';
+    return;
+  }
+  results.innerHTML=list.map(m=>`
+    <article class="card">
+      <div class="emoji">🥭</div>
+      <span class="tag">${m.type}</span>
+      <h2>${m.name}</h2>
+      <strong>Origin: ${m.origin}</strong>
+      <p>${m.desc}</p>
+    </article>
+  `).join("");
+}
+
+function searchMangoes(){
+  const q=document.getElementById("searchBox").value.toLowerCase().trim();
+  const filtered=mangoes.filter(m=>
+    `${m.name} ${m.origin} ${m.type} ${m.desc}`.toLowerCase().includes(q)
+  );
+  render(filtered);
+}
+
+document.getElementById("searchBox").addEventListener("input",searchMangoes);
+render(mangoes);
+</script>
+</body>
+</html>
